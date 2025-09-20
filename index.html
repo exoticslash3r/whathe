@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflare-like Bot Detection</title>
+    <style>
+        .bright-text {
+            color: #FF0000; /* Bright red color */
+            font-size: 24px; /* Larger font size */
+            font-weight: bold; /* Bold text */
+            text-shadow: 2px 2px 4px #000000; /* Text shadow for emphasis */
+        }
+    </style>
+</head>
+<body>
+    <h1>Cloudflare-like Bot Detection</h1>
+    <p id="detection-result"></p>
+
+    <script>
+        function detectBot() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const isBot = /bot|crawl|slurp|spider|mediapartners|googlebot|bingbot|yandex|baiduspider|duckduckbot|teoma|exabot|facebot|ia_archiver|coc_crawler|gigabot|lycos|mj12bot|sogou|speedy|spider|teoma|voila|yahoo|yodaobot|youdao|nutch|tweetmemebot|paperli|magpie|tweetedtimes|seznambot|aolbuild|abot|blackwidow|bot|checkbot|crawler|fetcher|grabber|leech|scraper|spider|webcrawler|webstripper|webvac|wget|winhttp|zmeu|zeus/.test(userAgent);
+
+            if (isBot) {
+                document.getElementById('detection-result').innerHTML = 'You are a bot.';
+            } else {
+                document.getElementById('detection-result').innerHTML = 'You are a human.';
+                performJavaScriptChallenge();
+            }
+        }
+
+        function performJavaScriptChallenge() {
+            const challenge = confirm('Please confirm that you are not a bot.');
+            if (challenge) {
+                window.location.href = 'https://doxbin.net';
+            } else {
+                document.getElementById('detection-result').innerHTML = 'Bot detection failed. Please try again.';
+            }
+        }
+
+        detectBot();
+    </script>
+
+    <p class="bright-text">You're fucked up</p>
+</body>
+</html>
